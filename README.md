@@ -1,0 +1,3 @@
+# `.agents`
+
+My `.agents` config.
