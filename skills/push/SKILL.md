@@ -27,4 +27,8 @@ Stage all changes, generate a commit message matching the repository's conventio
    ```
    Match whatever convention the repo already uses (prefix style, sentence style, emoji, etc.). If there's no clear pattern, follow the [Conventional Commits](https://www.conventionalcommits.org/) spec (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `perf:`, `chore:`). Keep the first line under 72 characters.
 6. Commit: `git commit -m "<message>"`
-7. Push: `git push`
+7. Push:
+   - If the repository contains submodules—or lives inside a parent repository within the authorized scope that tracks it as a submodule—prefer [`git sync-submodule-refs`](https://github.com/KlevisImeri/git-sync-submodule-refs) from the highest relevant parent repository in scope instead of manually updating and pushing parent submodule pointers.
+   - Commit ordinary file changes first so the tree is clean except for submodule reference updates, and review pending commits before running `git sync-submodule-refs` (it pushes existing branch commits too).
+   - If `git sync-submodule-refs` is unavailable or validation fails, report the issue instead of discarding changes.
+   - Otherwise (ordinary repo with no submodules in scope), run `git push`.
